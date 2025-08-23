@@ -1,3 +1,3 @@
 @echo off
-lua ..\main\source\Compiler.lua "%~dp0Test.wov"
+lua "..\main\source\Main.lua" "%~dp0Test.wov"
 pause
