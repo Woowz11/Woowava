@@ -55,4 +55,23 @@ WString.TableToString = function(tbl, indent)
     return table.concat(lines, "\n")
 end
 
+WString.Pad = function(str, length, char, side)
+	char  = char  or " "
+    side  = side  or "right"
+    local str_len = #str
+
+    if str_len >= length then
+        return str -- уже длиннее или равно
+    end
+
+    local pad_len = length - str_len
+    local filler  = string.rep(char, pad_len)
+
+    if side == "left" then
+        return filler .. str
+    else -- "right"
+        return str .. filler
+    end
+end
+
 return WString
