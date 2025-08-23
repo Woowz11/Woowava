@@ -3,9 +3,10 @@
 #include <windows.h>
 #include <iostream>
 #include <string>
+#include "Compiler.h"
 
 int wmain(int argc, wchar_t* argv[]) {
-	/* Кириллица в консоли */
+    // UTF-16 для консоли
     _setmode(_fileno(stdout), _O_U16TEXT);
     _setmode(_fileno(stderr), _O_U16TEXT);
 
@@ -14,8 +15,15 @@ int wmain(int argc, wchar_t* argv[]) {
         return 1;
     }
 
-    std::wstring argument = argv[1];
-    std::wcout << L"Аргумент: " << argument << L"\n";
+    std::wstring filename = argv[1];
+    std::wcout << L"Компиляция файла: " << filename << L"\n";
 
+    // Вызов функции компилятора
+    if (!CompileFile(filename)) {
+        std::wcerr << L"Ошибка компиляции!\n";
+        return 1;
+    }
+
+    std::wcout << L"Файл успешно скомпилирован!\n";
     return 0;
 }
