@@ -4,26 +4,24 @@
 #include <iostream>
 #include <string>
 #include "Compiler.h"
+#include "Global.h"
 
 int wmain(int argc, wchar_t* argv[]) {
-    // UTF-16 для консоли
-    _setmode(_fileno(stdout), _O_U16TEXT);
-    _setmode(_fileno(stderr), _O_U16TEXT);
+	try{
+		_setmode(_fileno(stdout), _O_U16TEXT);
+		_setmode(_fileno(stderr), _O_U16TEXT);
 
-    if (argc < 2) {
-        std::wcerr << L"Не указаны аргументы!\n";
-        return 1;
-    }
+		if (argc < 2) {
+			throw WException(L"Не указаны аргументы!");
+		}
 
-    std::wstring filename = argv[1];
-    std::wcout << L"Компиляция файла: " << filename << L"\n";
-
-    // Вызов функции компилятора
-    if (!CompileFile(filename)) {
-        std::wcerr << L"Ошибка компиляции!\n";
-        return 1;
-    }
-
-    std::wcout << L"Файл успешно скомпилирован!\n";
-    return 0;
+		CompileFile(argv[1]);
+	} catch (const WException& e){
+		std::wcerr << L"Ошибка: " << e.message << std::endl;
+		return 1;
+	} catch (...){
+		std::wcerr << "Ошибка: Неизвестная!" << std::endl;
+		return 1;
+	}
+	return 0;
 }

@@ -2,9 +2,9 @@
 #include <iostream>
 
 bool CompileFile(const std::wstring& filename) {
-    // Здесь будет логика компиляции своего языка
     std::wcout << L"[Компилятор] Обрабатываем файл: " << filename << L"\n";
 
-    // Пока просто имитация компиляции
+
+	std::wcout << L"Файл успешно скомпилирован!\n";
     return true;
 }
