@@ -1,3 +1,0 @@
-local WExplorer = {}
-
-return WExplorer
