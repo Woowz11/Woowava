@@ -1,5 +1,4 @@
 local Try = require("TryCatch")
-local Colorize = require("libs/ansicolors")
 local WString = require("String")
 
 local WCompiler = {}
@@ -164,7 +163,7 @@ WCompiler.Analyze = function(Tokens, FileName)
 		local Errors = {}
 		
 		function PutError(T, Message)
-			table.insert(Errors, Colorize(FileName .. ":" .. WString.Pad(tostring(T["X"]), #tostring(Tokens["Max"][1]), "0", "left") .. "-" .. WString.Pad(tostring(T["Y"]), #tostring(Tokens["Max"][2]), "0", "left") .. ": " .. Message))
+			table.insert(Errors, FileName .. ":" .. WString.Pad(tostring(T["X"]), #tostring(Tokens["Max"][1]), "0", "left") .. "-" .. WString.Pad(tostring(T["Y"]), #tostring(Tokens["Max"][2]), "0", "left") .. ": " .. Message)
 		end
 		
 		for _, T in pairs(Tokens["Tokens"]) do
