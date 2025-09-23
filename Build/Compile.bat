@@ -1,3 +1,3 @@
 @echo off
-terra "..\Source\Main.t"
+rtc -s -o "wov.exe" "..\Source" "..\Source\Main.lua"
 pause
