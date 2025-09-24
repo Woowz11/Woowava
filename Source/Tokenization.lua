@@ -36,6 +36,7 @@ M.Tokenization = function(Code)
 	function Start(C)
 		Current = "OTHER"
 		Buffer = Buffer .. C
+		End(C)
 	end
 	
 	function Continue(C)
