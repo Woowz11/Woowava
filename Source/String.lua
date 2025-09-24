@@ -25,7 +25,7 @@ M.FromTable = function(t)
             S = S .. string.rep(Tab, Count) .. "}"
             return S
 
-        elseif type(Element) == "String" then
+        elseif type(Element) == "string" then
             return string.format("%q", Element)
         else
             return tostring(Element)
