@@ -4,8 +4,9 @@ return function(Func)
 	function Try:Catch(Catcher)
 		local s, e = pcall(Func)
 		if not s then
-			Catcher(e)
+			return Catcher(e)
 		end
+		return e
 	end
 	
 	return Try

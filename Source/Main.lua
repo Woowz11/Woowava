@@ -2,14 +2,27 @@ local Try = require("TryCatch")
 
 local Version = "0.0.1"
 
+local function Has(Argument)
+	for i = 1, #arg do
+        if arg[i] == flag then
+            return true
+        end
+    end
+    return false
+end
+
 Try(function()
+	local In  = arg[2]
+	local Out = arg[3]
+	local DebugMode = Has("-D")
+
 	local Actions = {
 		version = {function()
 			print("WOV версия: " .. Version)
-		end, "Узнать версию WOV"},
-		compile = {function()
-			print("ку)))")
-		end, "Скомпилировать файл в CPP"}
+		end, "Узнать версию WOV", ""},
+		tocpp = {function()
+			require("ToCPP").Start(In, Out, DebugMode)
+		end, "Скомпилировать файл в CPP", "(Path: Входящий) [Path: Выходящий] {'-D': Отладка}"}
 	}
 
 	local ActionType = arg[1]
@@ -21,7 +34,7 @@ Try(function()
 		print("------------- [ Help ] -------------")
 		print("help - Показывает этот список")
 		for ActionName, ActionData in pairs(Actions) do
-			print(ActionName .. " - " .. ActionData[2])
+			print(ActionName .. " - " .. ActionData[2] .. " | " .. ActionData[3])
 		end
 		print("------------------------------------")
 	else
@@ -34,4 +47,5 @@ end):Catch(function(e)
 	print("Произошла ошибка при выполнении!")
 	print(e)
 	print("------------------------------------")
+	os.exit(1)
 end)
