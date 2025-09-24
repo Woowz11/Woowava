@@ -1,10 +1,9 @@
-local Try = require("TryCatch")
-
-local Version = "0.0.1"
+local Try  = require("TryCatch")
+local Info = require("Info")
 
 local function Has(Argument)
 	for i = 1, #arg do
-        if arg[i] == flag then
+        if arg[i] == Argument then
             return true
         end
     end
@@ -18,7 +17,7 @@ Try(function()
 
 	local Actions = {
 		version = {function()
-			print("WOV версия: " .. Version)
+			print("WOV версия: " .. Info.Version)
 		end, "Узнать версию WOV", ""},
 		tocpp = {function()
 			require("ToCPP").Start(In, Out, DebugMode)
@@ -30,7 +29,7 @@ Try(function()
 	if (not ActionType) then ActionType = "help" else ActionType = string.lower(ActionType) end
 
 	if (ActionType == "help") then
-		print("WOV [Woowava] " .. Version)
+		print("WOV [Woowava] " .. Info.Version)
 		print("------------- [ Help ] -------------")
 		print("help - Показывает этот список")
 		for ActionName, ActionData in pairs(Actions) do
