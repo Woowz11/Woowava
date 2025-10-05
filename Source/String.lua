@@ -26,7 +26,7 @@ M.FromTable = function(t)
             return S
 
         elseif type(Element) == "string" then
-            return string.format("%q", Element)
+            return '"' .. tostring(Element) .. '"'
         else
             return tostring(Element)
         end
